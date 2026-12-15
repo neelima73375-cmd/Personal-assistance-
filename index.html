@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate AI - Personal Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2>✦ TaskMate AI</h2>
+        <p>Your Personal Assistant</p>
+
+        <nav>
+            <button onclick="showSection('dashboard')">🏠 Dashboard</button>
+            <button onclick="showSection('tasks')">📋 My Tasks</button>
+            <button onclick="showSection('calendar')">📅 Calendar</button>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Personal Task Assistant</h1>
+                <p>Organize your day. Achieve your goals.</p>
+            </div>
+            <span id="today"></span>
+        </header>
+
+        <section class="stats">
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <h2 id="total">0</h2>
+            </div>
+            <div class="card">
+                <h3>Completed</h3>
+                <h2 id="completed">0</h2>
+            </div>
+            <div class="card">
+                <h3>Pending</h3>
+                <h2 id="pending">0</h2>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>➕ Create New Task / Event</h2>
+
+            <form id="taskForm">
+                <input id="title" placeholder="Task or event title" required>
+
+                <textarea id="description"
+                    placeholder="Description (optional)"></textarea>
+
+                <div class="form-row">
+                    <input type="date" id="date" required>
+                    <input type="time" id="time" required>
+                </div>
+
+                <div class="form-row">
+                    <select id="priority">
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <select id="category">
+                        <option>Personal</option>
+                        <option>College</option>
+                        <option>Work</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <button class="primary" type="submit">
+                    Prepare Task
+                </button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>🤖 Smart Assistant</h2>
+
+            <input id="chatInput"
+                placeholder="Example: Study Python tomorrow at 6 PM">
+
+            <button class="primary" onclick="parseRequest()">
+                Organize My Task
+            </button>
+
+            <p id="assistantMessage"></p>
+        </section>
+
+        <section class="card">
+            <h2>📌 My Tasks</h2>
+
+            <div class="filters">
+                <button onclick="filterTasks('All')">All</button>
+                <button onclick="filterTasks('Pending')">Pending</button>
+                <button onclick="filterTasks('Completed')">Completed</button>
+            </div>
+
+            <div id="taskList"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

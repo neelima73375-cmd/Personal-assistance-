@@ -1,0 +1,207 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #252942;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #171c35;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    color: #a9a6ff;
+    margin-bottom: 10px;
+}
+
+.sidebar p {
+    color: #b5bad0;
+    margin-bottom: 30px;
+}
+
+nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: white;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+nav button:hover {
+    background: #303858;
+}
+
+main {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+header p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px #00000008;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+.stats .card h2 {
+    color: #6558e8;
+    margin-top: 12px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.primary {
+    background: #6558e8;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #5144d0;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filters button,
+.task-actions button {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 9px 13px;
+    border-radius: 7px;
+}
+
+.task {
+    border: 1px solid #eee;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.task h3 {
+    margin-bottom: 8px;
+}
+
+.task p {
+    margin: 6px 0;
+    color: #777;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.High {
+    color: #e74c3c;
+}
+
+.Medium {
+    color: #e69a14;
+}
+
+.Low {
+    color: #249b65;
+}
+
+@media(max-width: 800px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
